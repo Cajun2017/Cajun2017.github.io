@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日全球流行英语词汇汇总 v2.0 (2026)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --card: #19243d;
+      --card-hover: #212f4f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --border: #2c3b5e;
+      --tag-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 72px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-v2 {
+      background: rgba(167, 139, 250, 0.18);
+      color: var(--accent-2);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .dot.live {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .word-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .word-card.mastered {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .term {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .phonetic {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tag-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag.new-badge {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--green);
+    }
+
+    .cn-meaning {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin: 8px 0 4px;
+    }
+
+    .en-def {
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .example {
+      background: rgba(11, 17, 32, 0.6);
+      border-left: 3px solid var(--accent-2);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      gap: 8px;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+    }
+
+    .mini-btn.done {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--green);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="title-wrap">
+          <h1>每日全球流行英语词汇汇总</h1>
+          <span class="badge-v2">v2.0 自动化版</span>
+        </div>
+        <p class="subtitle">支持外部 vocab.json 自动同步、JSON 导入/导出、发音朗读与学习进度标记</p>
+        <div class="sync-pill">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncStatus">正在检查 vocab.json 同步状态...</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="openAddBtn">+ 添加词汇</button>
+        <button id="syncNowBtn">↻ 刷新同步</button>
+        <button id="importBtn">导入 JSON</button>
+        <button id="exportBtn">导出 vocab.json</button>
+        <button id="resetBtn">重置默认</button>
+        <input type="file" id="fileInput" accept=".json,application/json" />
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">总收录词汇</div>
+        <div class="stat-val" id="statTotal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">今日 / 最新批次</div>
+        <div class="stat-val" id="statLatest">-</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">已掌握词汇</div>
+        <div class="stat-val" id="statMastered">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">当前筛选显示</div>
+        <div class="stat-val" id="statFiltered">0</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="搜索词汇、中文释义、英文解释或例句..." />
+      <select id="categoryFilter">
+        <option value="ALL">全部分类</option>
+        <option value="年度热词">年度热词</option>
+        <option value="AI与科技">AI与科技</option>
+        <option value="社交俚语">社交俚语</option>
+        <option value="生活方式">生活方式</option>
+        <option value="金融与商业">金融与商业</option>
+      </select>
+      <select id="statusFilter">
+        <option value="ALL">全部状态</option>
+        <option value="UNMASTERED">未掌握</option>
+        <option value="MASTERED">已掌握</option>
+      </select>
+      <select id="sortFilter">
+        <option value="DATE_DESC">按收录日期倒序</option>
+        <option value="ALPHA_ASC">按字母 A-Z</option>
+      </select>
+    </div>
+
+    <main class="grid" id="vocabGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>添加新词汇</h3>
+      <div>
+        <label>词汇 / 短语 *</label>
+        <input type="text" id="newTerm" placeholder="例如：lock in" />
+      </div>
+      <div>
+        <label>音标（可选）</label>
+        <input type="text" id="newPhonetic" placeholder="例如：/lɒk ɪn/" />
+      </div>
+      <div>
+        <label>分类</label>
+        <select id="newCategory">
+          <option value="年度热词">年度热词</option>
+          <option value="AI与科技">AI与科技</option>
+          <option value="社交俚语">社交俚语</option>
+          <option value="生活方式">生活方式</option>
+          <option value="金融与商业">金融与商业</option>
+        </select>
+      </div>
+      <div>
+        <label>中文释义 *</label>
+        <input type="text" id="newCn" placeholder="例如：全身心投入、专注" />
+      </div>
+      <div>
+        <label>英文释义</label>
+        <input type="text" id="newEn" placeholder="例如：To focus intensely on a goal or task" />
+      </div>
+      <div>
+        <label>例句</label>
+        <input type="text" id="newExample" placeholder="例如：Finals week starts tomorrow, time to lock in." />
+      </div>
+      <div class="modal-actions">
+        <button id="cancelAddBtn">取消</button>
+        <button class="primary" id="saveAddBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "daily_trending_english_vocab_2026_v2";
+    const MASTERED_KEY = "daily_trending_english_mastered_2026_v2";
+
+    const DEFAULT_WORDS = [
+      {
+        term: "slopaganda",
+        phonetic: "/ˌslɒpəˈɡændə/",
+        category: "AI与科技",
+        cn: "AI 生成的低质宣传/洗脑内容",
+        en: "Low-quality propaganda produced using generative AI and spread widely online.",
+        example: "Feeds are increasingly flooded with slopaganda designed to trigger outrage.",
+        date: "2026-12-11"
+      },
+      {
+        term: "agentic workflow",
+        phonetic: "/eɪˈdʒentɪk ˈwɜːkfləʊ/",
+        category: "AI与科技",
+        cn: "智能体自主工作流",
+        en: "An automated pipeline where AI agents plan, execute, and verify multi-step tasks.",
+        example: "We replaced manual scraping with an agentic workflow that updates daily.",
+        date: "2026-12-10"
+      },
+      {
+        term: "mogging",
+        phonetic: "/ˈmɒɡɪŋ/",
+        category: "年度热词",
+        cn: "碾压、在气场或表现上胜出",
+        en: "The act of outshining or outperforming someone or something.",
+        example: "She completely mogged the competition in the final round.",
+        date: "2026-11-28"
+      },
+      {
+        term: "maxxing",
+        phonetic: "/ˈmæksɪŋ/",
+        category: "生活方式",
+        cn: "极致优化、拉满（常作后缀）",
+        en: "Short for maximizing; optimizing an aspect of life or appearance to the fullest.",
+        example: "He spent Sunday cozymaxxing with tea, a blanket, and a good book.",
+        date: "2026-12-01"
+      },
+      {
+        term: "aura farming",
+        phonetic: "/ˈɔːrə ˈfɑːmɪŋ/",
+        category: "社交俚语",
+        cn: "刻意刷“气场/格调”",
+        en: "Deliberately curating an image, posture, or moment to look effortlessly cool.",
+        example: "Standing silently by the window in the rain is peak aura farming.",
+        date: "2026-11-15"
+      },
+      {
+        term: "404 coded",
+        phonetic: "/ˌfɔːr əʊ ˈfɔː ˈkəʊdɪd/",
+        category: "社交俚语",
+        cn: "大脑宕机、走神不在状态",
+        en: "Play on HTTP 404 Not Found; feeling spaced out, clueless, or mentally offline.",
+        example: "After three back-to-back meetings, my brain is completely 404 coded.",
+        date: "2026-11-10"
+      },
+      {
+        term: "crash out",
+        phonetic: "/kræʃ aʊt/",
+        category: "社交俚语",
+        cn: "情绪崩溃、彻底燃尽或炸毛",
+        en: "To suddenly burn out, spiral emotionally, or react dramatically under pressure.",
+        example: "I almost crashed out when the file didn't save before the deadline.",
+        date: "2026-10-25"
+      },
+      {
+        term: "rich in life",
+        phonetic: "/rɪtʃ ɪn laɪf/",
+        category: "生活方式",
+        cn: "精神与体验丰盈（非单纯指金钱）",
+        en: "Having abundant relationships, health, curiosity, and everyday joy rather than just wealth.",
+        example: "She measures success by feeling rich in life, not just bank balances.",
+        date: "2026-11-05"
+      }
+    ];
+
+    let words = loadLocalWords();
+    let masteredSet = loadMastered();
+
+    function loadLocalWords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_WORDS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_WORDS];
+      } catch {
+        return [...DEFAULT_WORDS];
+      }
+    }
+
+    function saveLocalWords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+    }
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(MASTERED_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveMastered() {
+      localStorage.setItem(MASTERED_KEY, JSON.stringify([...masteredSet]));
+    }
+
+    function mergeWordLists(primary, secondary) {
+      const map = new Map();
+      [...primary, ...secondary].forEach((item) => {
+        if (!item || !item.term) return;
+        const key = item.term.trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, item);
+        }
+      });
+      return [...map.values()];
+    }
+
+    async function syncFromJson(showAlert = false) {
+      const dot = document.getElementById("syncDot");
+      const status = document.getElementById("syncStatus");
+      try {
+        const res = await fetch("./vocab.json?_=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remote = await res.json();
+        if (!Array.isArray(remote)) throw new Error("Invalid JSON array");
+        words = mergeWordLists(remote, words);
+        saveLocalWords();
+        dot.classList.add("live");
+        status.textContent = `已自动同步 vocab.json · 共 ${words.length} 词（更新于 ${new Date().toLocaleTimeString()}）`;
+        render();
+      } catch (err) {
+        dot.classList.remove("live");
+        status.textContent = `离线/本地缓存模式（同目录放置 vocab.json 并通过 HTTP 访问可自动同步）`;
+        render();
+        if (showAlert) {
+          alert("未能读取到同目录下的 vocab.json。请确认已运行 update_vocab.py 且通过本地 HTTP 服务或 GitHub Pages 打开。");
+        }
+      }
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleMastered(term) {
+      const key = term.trim().toLowerCase();
+      if (masteredSet.has(key)) {
+        masteredSet.delete(key);
+      } else {
+        masteredSet.add(key);
+      }
+      saveMastered();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const st = document.getElementById("statusFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+      const grid = document.getElementById("vocabGrid");
+
+      const dates = words.map((w) => w.date || "").filter(Boolean).sort().reverse();
+      const latestDate = dates[0] || "-";
+
+      let filtered = words.filter((item) => {
+        const key = item.term.trim().toLowerCase();
+        const isMastered = masteredSet.has(key);
+        if (cat !== "ALL" && item.category !== cat) return false;
+        if (st === "MASTERED" && !isMastered) return false;
+        if (st === "UNMASTERED" && isMastered) return false;
+        if (!q) return true;
+        const hay = `${item.term} ${item.phonetic || ""} ${item.cn} ${item.en} ${item.example}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (sort === "DATE_DESC") {
+        filtered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      } else if (sort === "ALPHA_ASC") {
+        filtered.sort((a, b) => a.term.localeCompare(b.term));
+      }
+
+      document.getElementById("statTotal").textContent = words.length;
+      document.getElementById("statLatest").textContent = latestDate;
+      document.getElementById("statMastered").textContent = masteredSet.size;
+      document.getElementById("statFiltered").textContent = filtered.length;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">没有找到匹配的词汇，试试切换筛选条件或添加新词。</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((w) => {
+          const isDone = masteredSet.has(w.term.trim().toLowerCase());
+          const isLatest = w.date && w.date === latestDate;
+          return `
+        <article class="word-card ${isDone ? "mastered" : ""}">
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="term">${escapeHtml(w.term)}</div>
+                ${w.phonetic ? `<div class="phonetic">${escapeHtml(w.phonetic)}</div>` : ""}
+              </div>
+              <div class="tag-group">
+                ${isLatest ? `<span class="tag new-badge">NEW</span>` : ""}
+                <span class="tag">${escapeHtml(w.category)}</span>
+              </div>
+            </div>
+            <div class="cn-meaning">${escapeHtml(w.cn)}</div>
+            <div class="en-def">${escapeHtml(w.en)}</div>
+          </div>
+          <div class="example">"${escapeHtml(w.example)}"</div>
+          <div class="card-footer">
+            <span>收录：${escapeHtml(w.date || "2026")}</span>
+            <div class="card-btns">
+              <button class="mini-btn" onclick="speak(${JSON.stringify(w.term)})">🔊 朗读</button>
+              <button class="mini-btn ${isDone ? "done" : ""}" onclick="toggleMastered(${JSON.stringify(w.term)})">
+                ${isDone ? "✓ 已掌握" : "标记掌握"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+        })
+        .join("");
+    }
+
+    ["searchInput", "categoryFilter", "statusFilter", "sortFilter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    const modal = document.getElementById("addModal");
+    document.getElementById("openAddBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("cancelAddBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("syncNowBtn").addEventListener("click", () => syncFromJson(true));
+
+    document.getElementById("saveAddBtn").addEventListener("click", () => {
+      const term = document.getElementById("newTerm").value.trim();
+      const phonetic = document.getElementById("newPhonetic").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const cn = document.getElementById("newCn").value.trim();
+      const en = document.getElementById("newEn").value.trim();
+      const example = document.getElementById("newExample").value.trim();
+
+      if (!term || !cn) return;
+
+      words = mergeWordLists(
+        [
+          {
+            term,
+            phonetic,
+            category,
+            cn,
+            en: en || "Trending English expression.",
+            example: example || `Using "${term}" in everyday conversation.`,
+            date: new Date().toISOString().slice(0, 10)
+          }
+        ],
+        words
+      );
+
+      saveLocalWords();
+      render();
+      modal.classList.remove("open");
+      ["newTerm", "newPhonetic", "newCn", "newEn", "newExample"].forEach(
+        (id) => (document.getElementById(id).value = "")
+      );
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(words, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vocab.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("fileInput").click();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error("JSON 必须是数组格式");
+          words = mergeWordLists(imported, words);
+          saveLocalWords();
+          render();
+        } catch (err) {
+          alert("导入失败：" + err.message);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      words = [...DEFAULT_WORDS];
+      saveLocalWords();
+      render();
+    });
+
+    syncFromJson(false);
+  </script>
+</body>
+</html>
