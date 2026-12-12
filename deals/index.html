@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>值得买 · 好价静态版</title>
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--ink:#191a1e;--sub:#6b6f7a;--line:#e6e7ec;--red:#e2231a;--red2:#fff1f0;--amber:#b45309;--amberbg:#fef3c7;--green:#067647;--greenbg:#dcfae6;--chip:#eceef2;--code:#14161c;--codeink:#d7dae3}
+@media(prefers-color-scheme:dark){:root{--bg:#101116;--card:#1a1b22;--ink:#f2f3f7;--sub:#9aa0ae;--line:#2b2d38;--red:#ff5a4e;--red2:#3a1d1b;--amber:#fbbf24;--amberbg:#3a2f10;--green:#4ade80;--greenbg:#12351f;--chip:#262833}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:-.5px}.logo b{color:var(--red)}
+.tag{font-size:12px;color:var(--sub)}
+.search{flex:1;min-width:200px;display:flex}
+.search input{flex:1;border:2px solid var(--red);border-right:0;border-radius:10px 0 0 10px;padding:0 14px;background:var(--card);color:var(--ink);outline:none}
+.search button{background:var(--red);color:#fff;border:0;border-radius:0 10px 10px 0;padding:0 22px;font-weight:700;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 16px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.banner{margin:18px 0 14px;background:linear-gradient(120deg,#c81e12,#e2231a 55%,#f2542d);color:#fff;border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.banner h1{margin:0;font-size:clamp(22px,4vw,32px)}
+.banner p{margin:6px 0 0;opacity:.92;font-size:14px}
+.stats{display:flex;gap:22px;text-align:center}.stats b{display:block;font-size:24px}.stats span{font-size:12px;opacity:.9}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:0 18px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--red);color:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.filters label{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center}
+select{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tile{height:104px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:2px}
+.card h3{margin:0;font-size:16px;line-height:1.45}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.pill{border-radius:999px;padding:2px 9px;background:var(--chip);color:var(--sub)}
+.pill.hot{background:var(--red2);color:var(--red);font-weight:700}
+.pill.low{background:var(--greenbg);color:var(--green);font-weight:700}
+.pill.coupon{background:var(--amberbg);color:var(--amber);font-weight:700}
+.note{font-size:13px;color:var(--sub);margin:0;flex:1}
+.price{display:flex;align-items:baseline;gap:8px}
+.price b{color:var(--red);font-size:26px}.price s{color:var(--sub);font-size:13px}.off{color:var(--red);font-weight:700;font-size:13px}
+.row{display:flex;gap:8px}.row .buy{flex:1;text-align:center;background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:10px 0;font-weight:700}
+.fav{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px;cursor:pointer}
+.fav.on{color:var(--red);border-color:var(--red);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:48px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:26px}
+section.box h2{margin:0 0 6px;font-size:20px}section.box p{color:var(--sub);font-size:14px}
+form.burst{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-top:12px}
+form.burst input,form.burst select{border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+.deploy h3{margin:20px 0 4px;font-size:16px}
+.copy{float:right}
+ol{padding-left:20px;color:var(--sub);font-size:14px}ol li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;transition:.25s;z-index:50;font-weight:600}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.search{order:3;flex-basis:100%}.topin .btn{flex:1}form.burst{grid-template-columns:1fr 1fr}.stats{gap:14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{height:76px;font-size:22px}.card{padding:12px}.price b{font-size:21px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div><div class="logo">什么<b>值得买</b></div><div class="tag">静态版 · 放 AMD 机子 IP 直连</div></div>
+  <div class="search"><input id="q" type="search" placeholder="搜商品、品牌、商城…" aria-label="搜索"><button id="qbtn">搜索</button></div>
+  <button class="btn" id="favOnly">♥ 我的收藏 <span id="favN">0</span></button>
+  <button class="btn primary" id="toBurst">+ 爆料好价</button>
+</div></header>
+
+<div class="wrap">
+  <div class="banner">
+    <div><h1>双12 好价精选</h1><p id="snap">数据快照：2026-12-11 · 价格以商城结算页为准</p></div>
+    <div class="stats"><div><b id="stN">0</b><span>条好价</span></div><div><b id="stLow">0</b><span>历史新低</span></div><div><b id="stOff">0</b><span>平均折扣</span></div></div>
+  </div>
+
+  <nav class="cats" id="cats"></nav>
+  <div class="filters">
+    <label>商城 <select id="mall"><option value="">全部商城</option></select></label>
+    <label>价格 <select id="pr"><option value="">不限</option><option value="0-50">50元以下</option><option value="50-200">50–200元</option><option value="200-1000">200–1000元</option><option value="1000-999999">1000元以上</option></select></label>
+    <label>排序 <select id="sort"><option value="hot">最热</option><option value="new">最新</option><option value="cheap">价格低→高</option><option value="off">折扣最大</option></select></label>
+    <label><input type="checkbox" id="onlyLow" style="min-height:auto"> 只看新低</label>
+    <span style="margin-left:auto;font-size:13px;color:var(--sub)" id="count"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="box" id="burstBox">
+    <h2>爆料好价</h2>
+    <p>填完提交会立刻置顶到列表最前面（本次打开有效；要长期保存，写进机子上的 deals.json）。</p>
+    <form class="burst" id="burst">
+      <input name="title" required placeholder="商品名，如：酷态科 90W 充电器">
+      <input name="price" required type="number" min="0" step="0.01" placeholder="到手价 ¥">
+      <input name="was" type="number" min="0" step="0.01" placeholder="原价 ¥（可空）">
+      <select name="cat" id="burstCat"></select>
+      <button class="btn primary" type="submit">提交爆料</button>
+    </form>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var CATS=["全部","数码","家电","食品","日百","服饰","运动","母婴","个护"];
+var COLORS={"数码":["#e0e7ff","#3730a3"],"家电":["#dbeafe","#1d4ed8"],"食品":["#ffedd5","#c2410c"],"日百":["#dcfce7","#15803d"],"服饰":["#fce7f3","#be185d"],"运动":["#ccfbf1","#0f766e"],"母婴":["#fef9c3","#a16207"],"个护":["#f3e8ff","#7e22ce"]};
+var SRC="https://faxian.smzdm.com/h1s0t261839f1515c0p1/";
+var DEALS=[
+ {title:"alienergy 外星人 WAVE 风味电解质水 600ml×8瓶 无糖",price:15.41,was:29.9,cat:"食品",mall:"京东",note:"领满29减10券 + PLUS 专享95折后实付",url:SRC,coupon:1,hot:98,time:"今天"},
+ {title:"酷态科 6号 Mini 90W 氮化镓充电器",price:54.8,was:99,cat:"数码",mall:"拼多多",note:"百亿补贴价",url:SRC,low:1,hot:95,time:"今天"},
+ {title:"酷态科 15号电能基站 140W 桌面充电站",price:280,was:399,cat:"数码",mall:"拼多多",note:"百亿补贴，需用券",url:SRC,coupon:1,hot:88,time:"今天"},
+ {title:"百词斩 MAX 大屏单词机 真人外教发音",price:189.7,was:299,cat:"数码",mall:"拼多多",note:"百亿补贴，需用券",url:SRC,coupon:1,hot:76,time:"今天"},
+ {title:"霜山 套娃盆五件套 304不锈钢料理盆",price:134,was:248,cat:"日百",mall:"京东",note:"立减9折 + 1件8折券 + 新人礼金叠加",url:SRC,coupon:1,hot:84,time:"今天"},
+ {title:"張小泉 黑旋风女士刀 D102321",price:39,was:78,cat:"日百",mall:"京东",note:"满1件5折券，晚20:00开抢",url:SRC,coupon:1,hot:81,time:"今天"},
+ {title:"炊大皇 100%乌檀木整木砧板 40×28cm",price:69,was:138,cat:"日百",mall:"京东",note:"满1件5折券",url:SRC,coupon:1,hot:73,time:"今天"},
+ {title:"佳帮手 食品级保鲜罩 100只/盒",price:5.9,was:14.9,cat:"日百",mall:"京东",note:"白菜价，需用券",url:SRC,coupon:1,hot:90,time:"今天"},
+ {title:"洁成 加大加厚背心垃圾袋 50×65cm 到手250只",price:13.1,was:29.9,cat:"日百",mall:"京东",note:"满29减10 + 满1件8折，返积分后",url:SRC,coupon:1,hot:79,time:"今天"},
+ {title:"涝河桥 供港宁夏滩羊 原切小腿切块 3斤",price:79.99,was:129,cat:"食品",mall:"京东",note:"今日必买，需用券",url:SRC,coupon:1,hot:86,time:"今天"},
+ {title:"江问鱼 全公大闸蟹 4.5–4.8两 8只礼盒装",price:169,was:259,cat:"食品",mall:"京东",note:"今日必买，需用券",url:SRC,coupon:1,hot:82,time:"今天"},
+ {title:"京觅 特大号云南花香蓝莓 100g×12盒",price:99.9,was:149,cat:"食品",mall:"京东",note:"力度升级，再降10元",url:SRC,low:1,hot:85,time:"今天"},
+ {title:"佳农 泰国冷冻金枕榴莲肉 250g",price:19.79,was:39.9,cat:"食品",mall:"京东",note:"返积分后到手",url:SRC,hot:77,time:"今天"},
+ {title:"正大食品 鲜猪肉荠菜饺子 1380g 共60粒",price:21.27,was:39.9,cat:"食品",mall:"京东",note:"返积分后到手",url:SRC,hot:74,time:"今天"},
+ {title:"褚橙 云南冰糖橙 一级果 10斤装",price:69.95,was:99,cat:"食品",mall:"京东",note:"当季褚橙，今日必买",url:SRC,hot:80,time:"今天"},
+ {title:"农夫山泉 17.5°橙 净重8斤 铂金果",price:79.99,was:128,cat:"食品",mall:"京东",note:"送10斤爱媛果冻橙，需用券",url:SRC,coupon:1,hot:83,time:"今天"},
+ {title:"雪中飞 轻暖6.0 高蓬610+ 90%男款羽绒服",price:99,was:399,cat:"服饰",mall:"京东",note:"断码清仓，需用券",url:SRC,low:1,coupon:1,hot:93,time:"今天"},
+ {title:"雪中飞 600+高蓬 85%鹅绒连帽排骨羽绒服",price:179,was:499,cat:"服饰",mall:"京东",note:"多色可选，需用券",url:SRC,coupon:1,hot:87,time:"今天"},
+ {title:"美津浓 SPEED 系列透气缓震跑鞋",price:141.4,was:399,cat:"运动",mall:"拼多多",note:"百亿补贴，需用券",url:SRC,coupon:1,hot:78,time:"今天"},
+ {title:"迪桑特 DESCENTE 防寒保暖抓绒外套",price:236.55,was:699,cat:"运动",mall:"天猫",note:"日本直邮，今日必买",url:SRC,hot:75,time:"今天"},
+ {title:"babycare 皇室Pro 裸感纸尿裤拉拉裤",price:30.39,was:69,cat:"母婴",mall:"京东",note:"NB~2XL 不同尺码同价",url:SRC,low:1,hot:89,time:"今天"},
+ {title:"AHC 三文鱼PDRN水光超膜 B5面膜 15片",price:42.8,was:129,cat:"个护",mall:"京东",note:"每件20元津贴，返积分后",url:SRC,coupon:1,hot:84,time:"今天"},
+ {title:"云南白药 清新口气牙膏 405g 组合装",price:39.8,was:79.9,cat:"个护",mall:"京东",note:"今日必买，需用券",url:SRC,coupon:1,hot:72,time:"今天"},
+ {title:"米婆婆 米酒斟浊 桂花米露 720ml×2瓶",price:18.8,was:35.8,cat:"食品",mall:"京东",note:"返积分后到手，今日必买",url:SRC,hot:71,time:"今天"},
+ {title:"安佳 新西兰动物黄油 10g×30粒",price:28.4,was:45.9,cat:"食品",mall:"京东",note:"返积分后到手，今日必买",url:SRC,hot:70,time:"今天"}
+];
+var state={cat:"全部",q:"",mall:"",pr:"",sort:"hot",onlyLow:false,favOnly:false,favs:{}};
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function off(d){return d.was&&d.was>d.price?Math.round(d.price/d.was*100)/10:null}
+function renderCats(){$("cats").innerHTML=CATS.map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+c+'">'+c+"</button>"}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.onclick=function(){state.cat=b.getAttribute("data-cat");render()}})}
+function renderMalls(){var ms=[];DEALS.forEach(function(d){if(d.mall&&ms.indexOf(d.mall)<0)ms.push(d.mall)});
+ $("mall").innerHTML='<option value="">全部商城</option>'+ms.map(function(m){return '<option'+(state.mall===m?" selected":"")+">"+esc(m)+"</option>"}).join("")}
+function filtered(){var list=DEALS.filter(function(d){
+ if(state.cat!=="全部"&&d.cat!==state.cat)return false;
+ if(state.mall&&d.mall!==state.mall)return false;
+ if(state.onlyLow&&!d.low)return false;
+ if(state.favOnly&&!state.favs[d.title])return false;
+ if(state.pr){var p=state.pr.split("-");if(d.price<+p[0]||d.price>+p[1])return false}
+ if(state.q&&(d.title+" "+(d.mall||"")+" "+(d.cat||"")).toLowerCase().indexOf(state.q.toLowerCase())<0)return false;
+ return true});
+ if(state.sort==="cheap")list.sort(function(a,b){return a.price-b.price});
+ else if(state.sort==="off")list.sort(function(a,b){return (off(a)||99)-(off(b)||99)});
+ else if(state.sort==="hot")list.sort(function(a,b){return (b.hot||0)-(a.hot||0)});
+ return list}
+function render(){renderCats();renderMalls();
+ var list=filtered();
+ $("count").textContent="共 "+list.length+" 条";
+ $("favN").textContent=Object.keys(state.favs).length;
+ $("stN").textContent=DEALS.length;
+ $("stLow").textContent=DEALS.filter(function(d){return d.low}).length;
+ var offs=DEALS.map(off).filter(Boolean);
+ $("stOff").textContent=offs.length?(Math.round(offs.reduce(function(a,b){return a+b},0)/offs.length*10)/10+"折"):"—";
+ $("grid").innerHTML=list.length?list.map(function(d){var c=COLORS[d.cat]||COLORS["日百"],o=off(d);
+  return '<article class="card"><div class="tile" style="background:'+c[0]+";color:"+c[1]+'">'+esc(d.cat||"好价")+'</div>'
+  +"<h3>"+esc(d.title)+"</h3>"
+  +'<div class="meta"><span class="pill">'+esc(d.mall||"商城")+"</span>"+(d.low?'<span class="pill low">历史新低</span>':"")+(d.coupon?'<span class="pill coupon">需用券</span>':"")+((d.hot||0)>=90?'<span class="pill hot">手慢无</span>':"")+'<span class="pill">'+esc(d.time||"")+"</span></div>"
+  +'<p class="note">'+esc(d.note||"")+"</p>"
+  +'<div class="price"><b>¥'+(+d.price)+"</b>"+(d.was?"<s>¥"+(+d.was)+"</s>":"")+(o?'<span class="off">'+o+"折</span>":"")+"</div>"
+  +'<div class="row"><a class="buy" href="'+esc(d.url||"#")+'" target="_blank" rel="noopener">去购买</a>'
+  +'<button class="fav'+(state.favs[d.title]?" on":"")+'" data-fav="'+esc(d.title)+'">'+(state.favs[d.title]?"♥ 已收藏":"♡ 收藏")+"</button></div></article>"}).join("")
+  :'<div class="empty">没有符合条件的好价，换个筛选试试。</div>';
+ Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(b){b.onclick=function(){var t=b.getAttribute("data-fav");
+  if(state.favs[t])delete state.favs[t];else{state.favs[t]=1;toast("已收藏（本次打开有效）")}render()}})}
+$("qbtn").onclick=function(){state.q=$("q").value.trim();render()};
+$("q").addEventListener("input",function(){state.q=this.value.trim();render()});
+$("mall").onchange=function(){state.mall=this.value;render()};
+$("pr").onchange=function(){state.pr=this.value;render()};
+$("sort").onchange=function(){state.sort=this.value;render()};
+$("onlyLow").onchange=function(){state.onlyLow=this.checked;render()};
+$("favOnly").onclick=function(){state.favOnly=!state.favOnly;this.classList.toggle("primary",state.favOnly);render()};
+$("toBurst").onclick=function(){$("burstBox").scrollIntoView({behavior:"smooth"})};
+$("burstCat").innerHTML=CATS.slice(1).map(function(c){return "<option>"+c+"</option>"}).join("");
+$("burst").onsubmit=function(e){e.preventDefault();var f=e.target;
+ DEALS.unshift({title:f.title.value.trim(),price:+f.price.value,was:+f.was.value||null,cat:f.cat.value,mall:"值友爆料",note:"自己爆料的好价，下单前核对商城价格",url:SRC,hot:100,time:"刚刚"});
+ state.cat="全部";state.q="";$("q").value="";render();f.reset();toast("爆料成功，已置顶");window.scrollTo({top:0,behavior:"smooth"})};
+Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.onclick=function(){
+ var txt=$(b.getAttribute("data-copy")).textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast("已复制")},function(){toast("复制失败，请长按选中")});
+ else toast("请长按选中文本复制")}});
+render();
+/* 部署到自己机子后：同目录有 deals.json 就用它（cron 每2小时更新），没有就用内置快照 */
+if(window.fetch&&location.protocol.indexOf("http")===0){
+ fetch("deals.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var items=Array.isArray(j)?j:j.items;
+  if(items&&items.length){DEALS=items;if(j.updated)$("snap").textContent="数据更新于 "+j.updated+" · 价格以商城结算页为准";render()}
+ }).catch(function(){});
+}
+</script>
+</body>
+</html>
