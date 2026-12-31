@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好价雷达 · 你想买的，降价了第一时间告诉你</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f1220;color:#f2f3f8}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:34px;line-height:1.25;margin:12px 0}
+.sub{color:#b9bdd1;font-size:17px;line-height:1.7}
+.card{background:#1a1e33;border:1px solid #2a2f4d;border-radius:16px;padding:20px;margin:18px 0}
+.price{font-size:28px;font-weight:700}.price small{font-size:14px;color:#b9bdd1;font-weight:400}
+ul{line-height:1.9;color:#d7daf0;padding-left:20px}
+label{display:block;margin:14px 0 6px;color:#b9bdd1;font-size:14px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #343a5e;background:#12162a;color:#fff;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#ff5a3c;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.note{color:#8b90ad;font-size:13px;line-height:1.7}
+#msg{margin-top:14px;color:#7ee2a8;min-height:24px}
+.tag{display:inline-block;background:#ff5a3c;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+</style></head><body><div class="wrap">
+<span class="tag">好价雷达</span>
+<h1>你想买的东西降价了，<br>第一时间告诉你。</h1>
+<p class="sub">不用天天刷什么值得买、京东、拼多多、淘宝。告诉我你盯的关键词和心理价，系统每 2 小时帮你查，跌破你的价才提醒，没降价绝不打扰。</p>
+
+<div class="card"><div class="price">免费版 <small>先试用</small></div>
+<ul><li>1 个关键词</li><li>每天 1 次好价汇总</li><li>品牌、单价、优惠条件都算清</li></ul></div>
+
+<div class="card"><div class="price">¥9.9<small>/月 · 雷达版</small></div>
+<ul><li>5 个关键词 + 心理价提醒</li><li>每 2 小时查一次，跌破就推</li><li>避开差评渠道，只推靠谱品牌</li></ul></div>
+
+<div class="card"><div class="price">¥29.9<small>/月 · 专业版</small></div>
+<ul><li>不限关键词，不限心理价</li><li>拼多多 / 淘宝 / 京东全渠道</li><li>历史最低价对比</li></ul></div>
+
+<div class="card">
+<h2 style="margin-top:0">免费开通</h2>
+<label>你想盯什么？（如：鸡腿、卤鹅、AirPods、机械键盘）</label>
+<input id="kw" placeholder="输入关键词">
+<label>跌破多少钱提醒你？（元，可不填）</label>
+<input id="target" type="number" placeholder="如 77">
+<label>提醒发到哪？填邮箱或 Telegram 用户名</label>
+<input id="contact" placeholder="邮箱 / @Telegram用户名">
+<label>选套餐</label>
+<select id="plan"><option value="free">免费版</option><option value="radar">雷达版 ¥9.9/月</option><option value="pro">专业版 ¥29.9/月</option></select>
+<button onclick="join()">开通提醒</button>
+<div id="msg"></div>
+<p class="note">付费版开通后会收到付款方式，付款后生效；不付款只保留免费版。只提醒，不代下单。</p>
+</div>
+<p class="note">已有用户在用它盯鸡腿（6 元/斤以下才推）和卤鹅（跌破 77.24 元提醒，已成功提醒 69.9 元好价）。</p>
+</div>
+<script>
+async function join(){
+  const kw=document.getElementById('kw').value.trim();
+  const contact=document.getElementById('contact').value.trim();
+  const msg=document.getElementById('msg');
+  if(!kw||!contact){msg.textContent='关键词和联系方式都要填哦';return;}
+  const body={keyword:kw,target:document.getElementById('target').value||null,contact,plan:document.getElementById('plan').value};
+  try{
+    const r=await fetch('https://personal-cloud.877369671.workers.dev/api/radar/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();
+    msg.textContent=d.ok?('开通成功！开始帮你盯「'+kw+'」，降价了第一时间告诉你。'):'提交失败，请稍后再试';
+  }catch(e){msg.textContent='开通通道正在接入，请稍后再试，或先收藏本页。';}
+}
+</script></body></html>
